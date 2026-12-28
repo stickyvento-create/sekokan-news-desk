@@ -1,1 +1,79 @@
 
+name: 建設ニュース毎日自動更新
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+
+concurrency:
+  group: newsdesk
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 初回セットアップ
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          if not Path("scripts/update.py").exists():
+              for p in Path(".").iterdir():
+                  if p.is_file() and zipfile.is_zipfile(p):
+                      with zipfile.ZipFile(p) as z:
+                          if "docs/index.html" in z.namelist():
+                              for n in z.namelist():
+                                  parts = Path(n).parts
+                                  if ".." in parts or Path(n).is_absolute():
+                                      continue
+                                  if n.startswith(("docs/", "scripts/", "tests/")) or n in ("requirements.txt", ".gitignore"):
+                                      z.extract(n)
+                              break
+              assert Path("scripts/update.py").exists(), "ZIP not found"
+          PY
+
+      - name: ライブラリ準備
+        run: pip install -r requirements.txt
+
+      - name: ニュース収集
+        run: python scripts/update.py
+
+      - name: データ確認
+        run: python scripts/validate.py
+
+      - name: 更新内容を保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs scripts tests requirements.txt .gitignore
+          git diff --cached --quiet || git commit -m "Daily news update"
+          git push origin HEAD:main
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: サイト公開
+        id: deployment
+        uses: actions/deploy-pages@v4
