@@ -462,12 +462,12 @@ function item(r){
   return `<article class="item${r.priority==='高'?' high':''}${r.reviewed?' done':''}" data-id="${esc(r.id)}">${ic(c[1])}<div>
   <h3><button aria-expanded="${op}" data-open>${esc(a)}<span class="sr">（重要度 ${esc(r.priority)}）</span></button></h3>
   ${b?`<p class="subt">${esc(b)}</p>`:''}${plain(r)?'':`<p class="text">${esc(r.summary)}</p>`}
-  <p class="meta"><span>${esc(r.source)}</span><span>${esc(c[2]||c[0])}</span>${S.sort==='date'?'':`<span>${md(r.date)} 公表</span>`}</p>
+  <p class="meta"><span>${esc(r.source)}</span><span>${esc(c[2]||c[0])}</span>${S.sort==='date'?(r.added===today()?'<span class="red">本日追加</span>':''):`<span>${r.date?md(r.date)+' 公表':'公表日不明'}</span>`}</p>
   ${op?`<div class="more">${plain(r)?'<p class="k">見出しだけを自動で集めた項目です。内容は発表元で確認してください。</p>':''}<dl>
     <div><dt>現場への影響</dt><dd>${esc(r.impact||'未整理')}</dd></div>
     <div><dt>発信の切り口（Instagram、LINE）</dt><dd>${esc(r.angle||'未整理')}</dd></div>
     <div><dt>分類</dt><dd style="font-size:13px">${esc([r.field,...r.categories].join('、'))}</dd></div>
-    <div><dt>記録</dt><dd style="font-size:13px">${md(r.date)} ${esc(r.event)}、${md(r.added)} 追加、${md(r.updated)} 最終更新</dd></div></dl>
+    <div><dt>記録</dt><dd style="font-size:13px">${r.date?md(r.date):'公表日不明'} ${esc(r.event)}、${md(r.added)} 追加、${md(r.updated)} 最終更新</dd></div></dl>
     <div class="acts"><a class="btn solid" href="${link(r.url)}" target="_blank" rel="noopener noreferrer">${ic('out')}発表元で読む</a><button class="btn" data-check>${ic(r.reviewed?'o':'ok')}${r.reviewed?'未確認に戻す':'確認済みにする'}</button></div></div>`:''}
   </div><button class="check" data-check aria-pressed="${r.reviewed}" aria-label="${r.reviewed?'未確認に戻す':'確認済みにする'}">${ic(r.reviewed?'ok':'o')}</button></article>`;
 }
@@ -476,13 +476,13 @@ function renderNews(){
   $('cats').innerHTML=[['','all','すべて',N.length],...CATS.map(c=>[c[0],c[1],c[2]||c[0],N.filter(r=>r.categories.includes(c[0])).length])].filter(c=>c[3]||!c[0]).map(([k,i,t,n])=>`<li><button data-cat="${esc(k)}" aria-pressed="${S.cat===k}">${ic(i)}<span class="l">${esc(t)}<span class="num n">${n}</span></span></button></li>`).join('');
   shown=pick();$('count').textContent=shown.length;$('apply').textContent=`${shown.length}件を表示`;
   const u=S.review==='pending';$('unread').setAttribute('aria-pressed',u);$('unread').innerHTML=ic(u?'ok':'o')+'未確認だけ';
-  const name=(g,v)=>OPTS[g].find(o=>o[0]===v)[1],on=[S.prio&&'重要度 '+S.prio,S.period&&(S.period==='custom'?`${S.from?md(S.from):''}〜${S.to?md(S.to):''}`:name('period',S.period)),S.review==='done'&&'確認済み',S.field,S.sort!=='date'&&name('sort',S.sort),S.q.trim()&&`「${S.q.trim()}」`].filter(Boolean);
+  const name=(g,v)=>OPTS[g].find(o=>o[0]===v)[1],on=[S.prio&&'重要度 '+S.prio,S.period&&(S.period==='custom'?`${S.from?md(S.from):''}〜${S.to?md(S.to):''}`:name('period',S.period)),S.review==='done'&&'確認済み',S.field,S.sort!=='date'&&S.period!=='added'&&name('sort',S.sort),S.q.trim()&&`「${S.q.trim()}」`].filter(Boolean);
   $('active').hidden=!on.length;$('active').innerHTML=`<span>${on.map(esc).join('、')}</span><button class="line-btn" data-clear>条件を消す</button>`;
   if(!shown.length){$('list').innerHTML=`<div class="empty"><h2>当てはまるニュースはありません</h2><p>条件を減らすと見つかることがあります。</p><button class="btn" data-clear>条件を消す</button></div>`;return}
   let out='',last;
   for(const r of shown){
     const g=S.sort==='priority'?r.priority:S.sort==='added'?r.added:r.date;
-    if(g!==last){out+=(last===undefined?'':'</div></section>')+`<section class="day"><h2>${S.sort==='priority'?`<span class="num">${esc(g)}</span>重要度`:`<span class="num">${md(g)}</span>${wd(g)}曜${S.sort==='added'?' 追加':''}`}</h2><div>`;last=g}
+    if(g!==last){out+=(last===undefined?'':'</div></section>')+`<section class="day"><h2>${S.sort==='priority'?`<span class="num">${esc(g)}</span>重要度`:g?`<span class="num">${md(g)}</span>${wd(g)}曜 ${S.sort==='added'?'追加':'公表'}`:'<span class="num" style="font-size:20px">公表日不明</span>'}</h2><div>`;last=g}
     out+=item(r);
   }
   $('list').innerHTML=out+'</div></section>';
@@ -593,7 +593,7 @@ document.addEventListener('click',e=>{
   else if('check' in d)check(id);
   else if('cat' in d){S.cat=d.cat;renderNews();$('cats').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'});const y=$('list').closest('.cols').offsetTop;if(scrollY>y)scrollTo({top:y,behavior:'instant'})}
   else if('kind' in d){kind=d.kind;renderExams();$('kinds').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})}
-  else if('added' in d){if(news().some(r=>r.added===today())){S={...blank(),period:'added'};$('q').value='';renderNews();scrollTo({top:$('list').closest('.cols').offsetTop})}else go('exams')}
+  else if('added' in d){if(news().some(r=>r.added===today())){S={...blank(),period:'added',sort:'added'};$('q').value='';renderNews();scrollTo({top:$('list').closest('.cols').offsetTop})}else go('exams')}
   else if('clear' in d)clear();
   else if('reload' in d)load();
   else if('go' in d)go(d.go);
