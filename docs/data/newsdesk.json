@@ -1,6 +1,26 @@
 {
   "records": [
     {
+      "title": "大雪に対する国土交通省発表",
+      "date": "2026-12-31",
+      "url": "https://www.mlit.go.jp/report/press/mizukokudo06_hh_000372.html",
+      "source": "国土交通省",
+      "event": "発表",
+      "summary": "公式の見出しを収集しました。対象範囲・条件・詳細は一次情報をご確認ください。",
+      "impact": "現場のリスクアセスメント、作業計画・教育・周知に関わる可能性。対象範囲と具体的な対策は公式資料で確認。",
+      "angle": "現場で確認しておきたい安全対策チェックリスト",
+      "id": "news-064db57b99493ef284ca66c6",
+      "type": "news",
+      "field": "建設全般",
+      "categories": [
+        "安全衛生"
+      ],
+      "priority": "高",
+      "added": "2027-01-01",
+      "updated": "2027-01-01",
+      "analysisMode": "自動分類・参考案"
+    },
+    {
       "id": "snow-1228",
       "type": "news",
       "title": "年始の大雪に備えた国交省の注意喚起",
@@ -1873,6 +1893,46 @@
       "updated": "2026-12-28"
     },
     {
+      "id": "watch-de40938add0e145623a86b4d",
+      "type": "news",
+      "title": "二級建築士の公式日程関連ページに更新を検出（要確認）",
+      "date": "",
+      "field": "資格日程関連（要確認）",
+      "categories": [
+        "資格・要確認"
+      ],
+      "priority": "高",
+      "event": "更新検出",
+      "summary": "前回取得時と日程関連テキストが異なります。日程そのものの変更とは限りません。公表日は特定できないため、追加日および原文を確認してください。",
+      "impact": "申込期間・受験資格・試験日の更新有無を指定試験機関の受検案内で確認。",
+      "angle": "資格試験を受ける前に確認したい最新のお知らせ",
+      "source": "建築技術教育普及センター",
+      "url": "https://www.jaeic.or.jp/shiken/2k/",
+      "added": "2027-01-01",
+      "updated": "2027-01-01",
+      "analysisMode": "原文確認候補"
+    },
+    {
+      "id": "watch-6b8f0ca828d3d20c10afa840",
+      "type": "news",
+      "title": "一級建築士の公式日程関連ページに更新を検出（要確認）",
+      "date": "",
+      "field": "資格日程関連（要確認）",
+      "categories": [
+        "資格・要確認"
+      ],
+      "priority": "高",
+      "event": "更新検出",
+      "summary": "前回取得時と日程関連テキストが異なります。日程そのものの変更とは限りません。公表日は特定できないため、追加日および原文を確認してください。",
+      "impact": "申込期間・受験資格・試験日の更新有無を指定試験機関の受検案内で確認。",
+      "angle": "資格試験を受ける前に確認したい最新のお知らせ",
+      "source": "建築技術教育普及センター",
+      "url": "https://www.jaeic.or.jp/shiken/1k/",
+      "added": "2027-01-01",
+      "updated": "2027-01-01",
+      "analysisMode": "原文確認候補"
+    },
+    {
       "id": "watch-0149dfea8136cba1448772aa",
       "type": "news",
       "title": "一級建築士の公式日程関連ページに更新を検出（要確認）",
@@ -1894,6 +1954,13 @@
     }
   ],
   "runs": [
+    {
+      "id": "run-131550226b3192d8d2e27a21",
+      "at": "2027-01-01T09:32:32",
+      "added": 3,
+      "changed": 0,
+      "note": "2026-12-11〜2027-01-01（JST）の公式ソース確認。取得成功 10、要確認 4、取得失敗 11。失敗・要確認は日次履歴の取得状況を参照。未取得の情報は推測していません。"
+    },
     {
       "id": "run-6c8ed4aabac22fae30c36f87",
       "at": "2026-12-31T09:30:27",
@@ -1954,176 +2021,197 @@
   "revisions": [],
   "sourceStatus": [
     {
+      "name": "国土交通省 報道発表 202701",
+      "url": "https://www.mlit.go.jp/report/press/houdou202701.html",
+      "at": "2027-01-01T09:31:57",
+      "status": "error",
+      "note": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "name": "厚生労働省 報道発表 202701",
+      "url": "https://www.mhlw.go.jp/stf/houdou/houdou_list_202701.html",
+      "at": "2027-01-01T09:31:57",
+      "status": "error",
+      "note": "ValueError: 日付付き記事リンクを読み取れません（ページ構造変更・動的表示等）"
+    },
+    {
       "name": "国土交通省 報道発表 202612",
       "url": "https://www.mlit.go.jp/report/press/houdou202612.html",
-      "at": "2026-12-31T09:30:01",
+      "at": "2027-01-01T09:31:57",
       "status": "ok",
-      "note": "日付付きリンク 234件／対象期間の候補 37件"
+      "note": "日付付きリンク 235件／対象期間の候補 35件"
     },
     {
       "name": "厚生労働省 報道発表 202612",
       "url": "https://www.mhlw.go.jp/stf/houdou/houdou_list_202612.html",
-      "at": "2026-12-31T09:30:01",
+      "at": "2027-01-01T09:31:57",
       "status": "ok",
       "note": "日付付きリンク 96件／対象期間の候補 5件"
     },
     {
+      "name": "竹中工務店 2027年",
+      "url": "https://www.takenaka.co.jp/info/2027.html",
+      "at": "2027-01-01T09:31:57",
+      "status": "error",
+      "note": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
       "name": "竹中工務店 2026年",
       "url": "https://www.takenaka.co.jp/info/2026.html",
-      "at": "2026-12-31T09:30:01",
+      "at": "2027-01-01T09:31:57",
       "status": "ok",
       "note": "日付付きリンク 135件／対象期間の候補 5件"
     },
     {
       "name": "日本建設業連合会",
       "url": "https://www.nikkenren.com/",
-      "at": "2026-12-31T09:30:01",
+      "at": "2027-01-01T09:31:57",
       "status": "error",
       "note": "ValueError: 日付付き記事リンクを読み取れません（ページ構造変更・動的表示等）"
     },
     {
       "name": "大林組 ニュース",
       "url": "https://www.obayashi.co.jp/news/",
-      "at": "2026-12-31T09:30:26",
+      "at": "2027-01-01T09:32:32",
       "status": "error",
       "note": "ValueError: 日付付き記事リンクを読み取れません（ページ構造変更・動的表示等）"
     },
     {
       "name": "清水建設 ニュース",
       "url": "https://www.shimz.co.jp/company/about/news-release/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "error",
       "note": "ValueError: 日付付き記事リンクを読み取れません（ページ構造変更・動的表示等）"
     },
     {
       "name": "国土交通省 建築BIM推進会議",
       "url": "https://www.mlit.go.jp/jutakukentiku/build/jutakukentiku_house_tk_000242.html",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "ok",
       "note": "開催日 2026-12-23／PDF資料 16件確認"
     },
     {
       "name": "国土交通省 BIM環境整備部会",
       "url": "https://www.mlit.go.jp/jutakukentiku/build/jutakukentiku_house_tk_000241.html",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "ok",
       "note": "開催日 2026-12-15／PDF資料 4件確認"
     },
     {
       "name": "国土交通省 施工管理技術検定実施計画",
       "url": "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/const/tochi_fudousan_kensetsugyo_const_fr1_000001_00055.html",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "ok",
       "note": "28区分を解析、既存日程と照合"
     },
     {
       "name": "建設業振興基金",
       "url": "https://www.fcip-shiken.jp/topics/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "ok",
       "note": "日付付きリンク 10件／対象期間の候補 1件"
     },
     {
       "name": "全国建設研修センター 重要なお知らせ",
       "url": "https://www.jctc.jp/exam/important/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "error",
       "note": "ValueError: 日付付き記事リンクを読み取れません（ページ構造変更・動的表示等）"
     },
     {
       "name": "日本建設機械施工協会",
       "url": "https://jcmanet-shiken.jp/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "ok",
       "note": "日付付きリンク 5件／対象期間の候補 1件"
     },
     {
       "name": "建築技術教育普及センター",
       "url": "https://www.jaeic.or.jp/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "ok",
       "note": "日付付きリンク 19件／対象期間の候補 0件"
     },
     {
       "name": "消防試験研究センター",
       "url": "https://www.shoubo-shiken.or.jp/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "error",
       "note": "ValueError: 日付付き記事リンクを読み取れません（ページ構造変更・動的表示等）"
     },
     {
       "name": "電気技術者試験センター",
       "url": "https://www.shiken.or.jp/ecee-overview/news/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "error",
       "note": "HTTPError: HTTP Error 403: Forbidden"
     },
     {
       "name": "一級建築士試験",
       "url": "https://www.jaeic.or.jp/shiken/1k/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "partial",
       "note": "申込受付期間を一意に読み取れません。前回との差分あり。確認候補を追加"
     },
     {
       "name": "二級建築士試験",
       "url": "https://www.jaeic.or.jp/shiken/2k/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "partial",
-      "note": "申込受付期間を一意に読み取れません。前回との差分なし"
+      "note": "申込受付期間を一意に読み取れません。前回との差分あり。確認候補を追加"
     },
     {
       "name": "建築設備士試験",
       "url": "https://www.jaeic.or.jp/shiken/bmee/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "partial",
       "note": "日程の構造が一定でないため原文確認方式。前回との差分なし"
     },
     {
       "name": "電気工事士試験",
       "url": "https://www.shiken.or.jp/construction/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "error",
       "note": "ValueError: 日程関連テキストが取得できない"
     },
     {
       "name": "電気主任技術者試験",
       "url": "https://www.shiken.or.jp/chief/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "error",
       "note": "ValueError: 日程関連テキストが取得できない"
     },
     {
       "name": "消防設備士試験",
       "url": "https://www.shoubo-shiken.or.jp/shoubou/",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "partial",
       "note": "日程の構造が一定でないため原文確認方式。前回との差分なし"
     },
     {
       "name": "電気工事士 2027年度 日程PDF",
       "url": "https://www.shiken.or.jp/construction/upload/R09denkounittei.pdf",
-      "at": "2026-12-31T09:30:27",
+      "at": "2027-01-01T09:32:32",
       "status": "ok",
       "note": "4期の受付・試験日程をPDFから比較"
     }
   ],
   "sourceState": {
     "cd70f9fa45b970bfc82b2f3e": {
-      "fingerprint": "b4981799ab5d9c93d875921f",
-      "checked": "2026-12-31"
+      "fingerprint": "75d5147385ec55b4254836a2",
+      "checked": "2027-01-01"
     },
     "bfc63baae0257c21cd5f2c76": {
-      "fingerprint": "dc5a42a0fe42ddc0f25e5e38",
-      "checked": "2026-12-31"
+      "fingerprint": "140680ab45872a37381e3da5",
+      "checked": "2027-01-01"
     },
     "827ec47b8b90e30d9c4f15f4": {
       "fingerprint": "4f3cd65f53da789e31c6ff78",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "90076be9be37a2076f1474d4": {
       "fingerprint": "2b26e04fa30b80b3eed9e8e2",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     }
   }
 }
